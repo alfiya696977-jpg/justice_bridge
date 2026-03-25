@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Gold & Cream Palette */
+    --background: 40 52% 93%; /* #F8F1E3 */
+    --foreground: 215 28% 17%; /* #1F2937 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 17%;
+
+    --primary: 26 89% 37%; /* #B45309 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 52% 93%;
+    --secondary-foreground: 215 28% 17%;
+
+    --muted: 215 16% 47%; /* #64748B */
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 26 89% 37%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 4 63% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 26 89% 37%;
+
+    --radius: 0.5rem;
+
+    /* Design Tokens — Gold & Cream */
+    --ivory-bg: #F8F1E3;
+    --card-bg: #FFFFFF;
+    --card-border: rgba(226, 221, 214, 0.5);
+    --ink: #1F2937;
+    --gold: #B45309;
+    --gold-dim: #92400E;
+    --gold-glow: rgba(180, 83, 9, 0.05);
+    --urgent-red: #C0392B;
+    --text-bright: #1F2937;
+    --text-soft: #64748B;
+    --text-muted: #94A3B8;
+    --glass-bg: #FFFFFF;
+    --glass-border: rgba(226, 221, 214, 0.5);
+    --glass-hover: rgba(180, 83, 9, 0.03);
+
+    --surface-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.02);
+    --surface-shadow-hover: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 28% 17%;
+    --sidebar-primary: 26 89% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 52% 93%;
+    --sidebar-accent-foreground: 215 28% 17%;
+    --sidebar-border: 40 20% 85%;
+    --sidebar-ring: 26 89% 37%;
+
+    --priority-high: 4 63% 46%;
+    --priority-medium: 35 92% 55%;
+    --priority-low: 142 71% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background: var(--ivory-bg);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    color: var(--ink);
+  }
+}
+
+@layer utilities {
+  /* ══════════ Cards ══════════ */
+  .glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--surface-shadow);
+    transition: all 0.25s ease;
+  }
+
+  .glass-card:hover {
+    box-shadow: var(--surface-shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  .glass-card-static {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--surface-shadow);
+  }
+
+  /* ══════════ Gold Accents ══════════ */
+  .gold-accent {
+    color: var(--gold);
+  }
+
+  .gold-line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 1px;
+  }
+
+  .gold-glow {
+    /* No glow — kept as empty class for compatibility */
+  }
+
+  .gold-border {
+    border-color: var(--gold) !important;
+  }
+
+  /* ══════════ Buttons ══════════ */
+  .btn-premium {
+    background: var(--gold);
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--surface-shadow);
+    transition: all 0.25s ease;
+  }
+
+  .btn-premium:hover {
+    background: #A0752F;
+    box-shadow: var(--surface-shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-glass {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-soft);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius);
+    transition: all 0.25s ease;
+  }
+
+  .btn-glass:hover {
+    background: var(--glass-hover);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+
+  /* ══════════ Grid Pattern (disabled) ══════════ */
+  .grid-pattern {
+    /* Flat background — no grid pattern */
+  }
+
+  /* ══════════ Surface Cards ══════════ */
+  .surface-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--surface-shadow);
+    transition: all 0.25s ease;
+  }
+
+  .surface-card:hover {
+    box-shadow: var(--surface-shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  /* ══════════ Stat Glow (removed glow) ══════════ */
+  .stat-glow {
+    position: relative;
+  }
+
+  /* ══════════ Typography ══════════ */
+  .text-premium {
+    color: var(--ink);
+  }
+
+  .text-secondary-premium {
+    color: var(--text-soft);
+  }
+
+  .text-gold {
+    color: var(--gold);
+  }
+
+  /* ══════════ Misc Utilities ══════════ */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .priority-high {
+    color: var(--urgent-red);
+    background: rgba(192, 57, 43, 0.08);
+  }
+
+  .priority-medium {
+    color: #D4850A;
+    background: rgba(212, 133, 10, 0.08);
+  }
+
+  .priority-low {
+    color: #27864A;
+    background: rgba(39, 134, 74, 0.08);
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, #EDE9E3 25%, #F5F2ED 50%, #EDE9E3 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .typing-cursor {
+    @apply inline-block w-[2px] h-[1em] ml-0.5 bg-primary align-middle;
+    animation: blink-caret 0.8s step-end infinite;
+  }
+
+  @keyframes blink-caret {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+  }
+}
